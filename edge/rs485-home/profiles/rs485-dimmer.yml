@@ -1,0 +1,36 @@
+name: rs485-dimmer
+components:
+  - id: main
+    capabilities:
+      - id: switch
+        version: 1
+      - id: switchLevel
+        version: 1
+      - id: refresh
+        version: 1
+    categories:
+      - name: Light
+metadata:
+  deviceType: Light
+  ocfDeviceType: oic.d.light
+  deviceTypeId: Light
+preferences:
+  - name: "ew11Host"
+    title: "게이트웨이(EW11/EW41) IP 주소"
+    description: "RS485-TCP 게이트웨이(EW11/EW41 등)의 IP. 공유기에서 DHCP 예약으로 고정해 둘 것. 아무 기기 하나에서 바꾸면 전체에 적용된다."
+    required: true
+    preferenceType: string
+    definition:
+      stringType: text
+      minLength: 7
+      maxLength: 15
+      default: "172.30.1.13"
+  - name: "ew11Port"
+    title: "게이트웨이(EW11/EW41) 포트"
+    description: "게이트웨이의 TCP 서버 포트. EW11 기본값은 8899. 투명전송(TCP Server) 모드여야 한다."
+    required: true
+    preferenceType: integer
+    definition:
+      minimum: 1
+      maximum: 65535
+      default: 8899

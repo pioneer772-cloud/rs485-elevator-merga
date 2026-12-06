@@ -1,0 +1,6 @@
+name: RS485 Home
+packageKey: rs485-home
+permissions:
+  lan: {}
+  discovery: {}
+description: EW11 을 통해 월패드 RS485 조명·난방·가스를 제어한다
